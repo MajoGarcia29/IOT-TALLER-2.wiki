@@ -17,7 +17,8 @@ Además, el **ESP32 se conecta a un servidor MQTT** (Message Queuing Telemetry T
 El mensaje publicado incluye también la **dirección IP del cliente** que realizó la solicitud, lo que permite monitorear las interacciones con el sistema de manera remota.
 
 De esta forma, el proyecto integra la comunicación HTTP y MQTT en un mismo sistema, asegurando control local (HTTP) y supervisión remota (MQTT).
-
+width="450"
 ---
-<img src="https://github.com/user-attachments/assets/af1be2b6-858f-446c-abac-b94cc510d16a" alt="Diagrama de flujo taller 2" width="450">
+<img width="1880" height="3840" alt="Diagrama de flujo taller2" src="https://github.com/user-attachments/assets/b2c6c666-03c5-4a75-b857-33df25545899" />
+
 
