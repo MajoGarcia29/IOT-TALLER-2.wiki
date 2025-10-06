@@ -25,6 +25,7 @@ El siguiente diagrama de flujo representa el funcionamiento general del sistema 
 En él se muestra el proceso que sigue el ESP32 desde que recibe una solicitud de movimiento a través del endpoint `/move`, hasta la ejecución de la acción correspondiente y la publicación de los datos en el servidor MQTT.
 
 El flujo contempla la validación de los parámetros enviados (dirección, velocidad y duración), la ejecución del movimiento del carro y el envío de la respuesta al cliente, garantizando que las instrucciones sean seguras y que cada acción quede registrada mediante la publicación en el tema MQTT correspondiente.
+
 ---
 <p align="center">
 <img alt="Diagrama de flujo taller2" src="https://github.com/user-attachments/assets/b2c6c666-03c5-4a75-b857-33df25545899" width="250"/>
