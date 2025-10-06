@@ -19,6 +19,7 @@ El mensaje publicado incluye también la **dirección IP del cliente** que reali
 De esta forma, el proyecto integra la comunicación HTTP y MQTT en un mismo sistema, asegurando control local (HTTP) y supervisión remota (MQTT).
 
 ---
-<img alt="Diagrama de flujo taller2" src="https://github.com/user-attachments/assets/b2c6c666-03c5-4a75-b857-33df25545899" width="450"/>
-
+<p align="center">
+<img alt="Diagrama de flujo taller2" src="https://github.com/user-attachments/assets/b2c6c666-03c5-4a75-b857-33df25545899" width="350"/>
+</p>
 
