@@ -1,0 +1,21 @@
+
+## Introducción
+
+Este proyecto tiene como propósito controlar el movimiento de un carro mediante **peticiones HTTP**, reemplazando la comunicación tradicional por **Bluetooth**.  
+El sistema se implementa utilizando un **ESP32**, el cual actúa como **servidor web** capaz de recibir instrucciones enviadas por un cliente (por ejemplo, desde Postman o una aplicación web).
+
+El servidor HTTP expone:
+- Un **endpoint principal** para recibir las instrucciones de movimiento del carro (adelante, atrás, izquierda, derecha).  
+- Un **endpoint de verificación** o *healthcheck* que permite comprobar si el servidor se encuentra funcionando correctamente.
+
+Cada instrucción HTTP incluye los parámetros de:
+- Dirección del movimiento.  
+- Velocidad.  
+- Duración del movimiento (limitada a un máximo de 5 segundos para evitar que el carro quede en movimiento indefinido en caso de pérdida de conexión).
+
+Además, el **ESP32 se conecta a un servidor MQTT** (Message Queuing Telemetry Transport) para **publicar en un tema específico** las instrucciones recibidas a través del endpoint HTTP.  
+El mensaje publicado incluye también la **dirección IP del cliente** que realizó la solicitud, lo que permite monitorear las interacciones con el sistema de manera remota.
+
+De esta forma, el proyecto integra la comunicación HTTP y MQTT en un mismo sistema, asegurando control local (HTTP) y supervisión remota (MQTT).
+
+---
