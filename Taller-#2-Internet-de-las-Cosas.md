@@ -36,36 +36,56 @@ El flujo contempla la validación de los parámetros enviados (dirección, veloc
 
 # Documentación de Endpoints
 
-El ESP32 actúa como servidor HTTP y expone dos endpoints principales:
+## Endpoint `/move`
+
+Permite controlar el movimiento del carro enviando los parámetros de dirección (`cmd`), velocidad (`speed`) y duración (`duration`).
+
+### Petición GET (recomendada para MIT App Inventor 2)
+
+```bash
+GET http://192.168.0.105/move?cmd=F&speed=150&duration=2
+```
+
+---
+### Ejemplo cURL equivalente
+curl "http://192.168.0.105/move?cmd=F&speed=150&duration=2"
+
+
+###  Ejemplo de petición POST (formato JSON)
+
+```bash
+curl -X POST http://192.168.0.105/move \
+  -H "Content-Type: application/json" \
+  -d '{"cmd":"F","speed":150,"duration":2}'
+```
+
+
+## Endpoints del servidor HTTP
+
+| Endpoint     | Método | Descripción | Parámetros | Ejemplo |
+|---------------|--------|--------------|-------------|----------|
+| `/move` | **GET** / **POST** | Controla el movimiento del carro. | `cmd` = dirección (`F`=adelante, `B`=atrás, `L`=izquierda, `R`=derecha), `speed` = velocidad (0–255), `duration` = segundos (1–5) | `/move?cmd=F&speed=150&duration=2` |
+| `/status` | **GET** | Devuelve el estado actual del servidor y su IP. | — | `/status` |
 
 ---
 
-## **1. `/move`**
-Controla el movimiento del carro.
+## Endpoint /status
 
-### Método permitido:
-- `POST`
-- (Opcionalmente también acepta `GET` con parámetros en la URL)
+Permite verificar si el servidor HTTP del ESP32 está activo y conectado a la red.
 
-### Descripción:
-Recibe una instrucción para mover el carro en una dirección específica, con una velocidad y duración definidas.  
-La duración máxima permitida es de **5 segundos**, para evitar que el carro se mueva indefinidamente.
+**Petición:**
+```bash
+curl http://192.168.0.105/status
+```
 
-### Parámetros:
-| Nombre     | Tipo   | Requerido | Descripción |
-|-------------|--------|------------|--------------|
-| `cmd`       | String | Si | Dirección del movimiento. Valores: `F` (adelante), `B` (atrás), `L` (izquierda), `R` (derecha), `S` (detener). |
-| `speed`     | Int    | Si | Velocidad del movimiento (0–255). |
-| `duration`  | Int    | Si | Tiempo de duración en segundos (1–5). |
-
-### Solicitud (POST JSON)
-```json
-POST /move
-Content-Type: application/json
+Respuesta esperada:
 
 {
-  "cmd": "F",
-  "speed": 150,
-  "duration": 3
+  "status": "up",
+  "ip": "192.168.0.105"
 }
+
+
+
+
 
