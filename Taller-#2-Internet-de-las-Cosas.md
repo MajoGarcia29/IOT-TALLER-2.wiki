@@ -54,11 +54,11 @@ La duración máxima permitida es de **5 segundos**, para evitar que el carro se
 ### Parámetros:
 | Nombre     | Tipo   | Requerido | Descripción |
 |-------------|--------|------------|--------------|
-| `cmd`       | String | ✅ | Dirección del movimiento. Valores: `F` (adelante), `B` (atrás), `L` (izquierda), `R` (derecha), `S` (detener). |
-| `speed`     | Int    | ✅ | Velocidad del movimiento (0–255). |
-| `duration`  | Int    | ✅ | Tiempo de duración en segundos (1–5). |
+| `cmd`       | String | Si | Dirección del movimiento. Valores: `F` (adelante), `B` (atrás), `L` (izquierda), `R` (derecha), `S` (detener). |
+| `speed`     | Int    | Si | Velocidad del movimiento (0–255). |
+| `duration`  | Int    | Si | Tiempo de duración en segundos (1–5). |
 
-### Ejemplo de solicitud (POST JSON)
+### Solicitud (POST JSON)
 ```json
 POST /move
 Content-Type: application/json
