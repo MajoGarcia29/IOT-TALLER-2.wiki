@@ -31,3 +31,41 @@ El flujo contempla la validación de los parámetros enviados (dirección, veloc
 <img alt="Diagrama de flujo taller2" src="https://github.com/user-attachments/assets/b2c6c666-03c5-4a75-b857-33df25545899" width="250"/>
 </p>
 
+---
+
+
+# Documentación de Endpoints
+
+El ESP32 actúa como servidor HTTP y expone dos endpoints principales:
+
+---
+
+## **1. `/move`**
+Controla el movimiento del carro.
+
+### Método permitido:
+- `POST`
+- (Opcionalmente también acepta `GET` con parámetros en la URL)
+
+### Descripción:
+Recibe una instrucción para mover el carro en una dirección específica, con una velocidad y duración definidas.  
+La duración máxima permitida es de **5 segundos**, para evitar que el carro se mueva indefinidamente.
+
+### Parámetros:
+| Nombre     | Tipo   | Requerido | Descripción |
+|-------------|--------|------------|--------------|
+| `cmd`       | String | ✅ | Dirección del movimiento. Valores: `F` (adelante), `B` (atrás), `L` (izquierda), `R` (derecha), `S` (detener). |
+| `speed`     | Int    | ✅ | Velocidad del movimiento (0–255). |
+| `duration`  | Int    | ✅ | Tiempo de duración en segundos (1–5). |
+
+### Ejemplo de solicitud (POST JSON)
+```json
+POST /move
+Content-Type: application/json
+
+{
+  "cmd": "F",
+  "speed": 150,
+  "duration": 3
+}
+
