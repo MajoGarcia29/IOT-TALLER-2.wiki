@@ -1,4 +1,5 @@
-
+### María José García, Axel Daniel Bedoya, Sara Nicol Zuluaga
+---
 ## Introducción
 
 Este proyecto tiene como propósito controlar el movimiento de un carro mediante **peticiones HTTP**, reemplazando la comunicación tradicional por **Bluetooth**.  
