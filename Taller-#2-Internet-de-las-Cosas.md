@@ -98,7 +98,7 @@ En este proyecto es utilizado para publicar cada una de las instruccion HTTP que
 
 cada vez que el ESP32 recibe un instruccion HTTP valida entonces publica un mensaje en formato JSON con el siguiente contenido:
  
-```
+```JSON
 {
   "cmd": "F",
   "speed": 150,
@@ -106,6 +106,7 @@ cada vez que el ESP32 recibe un instruccion HTTP valida entonces publica un mens
   "client_ip": "192.168.0.101",
   "timestamp": 1696958300
 }
+```
 
 Este mensaje puede visualizarse desde un cliente MQTT como MQTT Explorer o el HiveMQ WebSocket Client, permitiendo verificar que las ordenes para el carro se registran correctamente.
 
@@ -116,13 +117,14 @@ Este mensaje puede visualizarse desde un cliente MQTT como MQTT Explorer o el Hi
 * URL: http://192.168.0.105/move?cmd=F&speed=150&duration=2
 * Resultado: El carro avanza dos segundos a velocidad media.
 * Respuesta recibida: 
-```
+```JSON
 {
   "status": "ok",
   "cmd": "F",
   "speed": 150,
   "duration": 2
 }
+```
 
 **Prueba 2: Healthcheck del servidor**
 * URL: http://192.168.0.105/status
@@ -135,7 +137,7 @@ Este mensaje puede visualizarse desde un cliente MQTT como MQTT Explorer o el Hi
 * Broker: test.mosquitto.org
 * Topic: carro/instrucciones
 * Mensaje recibido:
-```
+```JSON
  {
   "cmd":"F",
   "speed":150,
@@ -143,10 +145,10 @@ Este mensaje puede visualizarse desde un cliente MQTT como MQTT Explorer o el Hi
   "client_ip":"192.168.0.101",
   "timestamp":1696958300
 }
+```
 
 
-
-#Conclusiones.
+# Conclusiones.
 
 - Se logró sustituir exitosamente la comunicación Bluetooth por HTTP, permitiendo un control más flexible y ampliable.
 
