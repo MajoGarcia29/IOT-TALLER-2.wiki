@@ -87,6 +87,75 @@ Respuesta esperada:
 }
 
 
+# Conexion y publicacion MQTT
+
+El protocolo MQTT (Message Quenuing Telemetry Transport) es un protocolo de mensajeria ligero que sirve para comunicar dispositivos del internet de las cosas.
+
+En este proyecto es utilizado para publicar cada una de las instruccion HTTP que permiten controlar el carro recibida en un tema del broker MQTT, lo que permite monitorear las acciones del carro de forma remota.
+* Broker utilizado: test.mosquito.org
+* Puerto: 1883
+* Tema: carro/instrucciones
+
+cada vez que el ESP32 recibe un instruccion HTTP valida entonces publica un mensaje en formato JSON con el siguiente contenido:
+ 
+```JSON 
+{
+  "cmd": "F",
+  "speed": 150,
+  "duration": 2,
+  "client_ip": "192.168.0.101",
+  "timestamp": 1696958300
+}
+
+Este mensaje puede visualizarse desde un cliente MQTT como MQTT Explorer o el HiveMQ WebSocket Client, permitiendo verificar que las ordenes para el carro se registran correctamente.
+
+
+# Pruebas realizadas:
+
+**Prueba 1: Movimiento con metodo GET**
+* URL: http://192.168.0.105/move?cmd=F&speed=150&duration=2
+* Resultado: El carro avanza dos segundos a velocidad media.
+* Respuesta recibida: 
+```JSON 
+{
+  "status": "ok",
+  "cmd": "F",
+  "speed": 150,
+  "duration": 2
+}
+
+**Prueba 2: Healthcheck del servidor**
+* URL: http://192.168.0.105/status
+* Resultado: Confirma que el servidor HTTP esta en ejecucion.
+* Respuesta: 
+```JSON
+{"status":"up","ip":"192.168.0.105"}
+
+**Prueba 3: Publicacion en MQTT**
+* Broker: test.mosquitto.org
+* Topic: carro/instrucciones
+* Mensaje recibido:
+```JSON
+ {
+  "cmd":"F",
+  "speed":150,
+  "duration":2,
+  "client_ip":"192.168.0.101",
+  "timestamp":1696958300
+}
+
+
+
+#Conclusiones.
+
+- Se logró sustituir exitosamente la comunicación Bluetooth por HTTP, permitiendo un control más flexible y ampliable.
+
+- La integración con MQTT permite registrar y supervisar las acciones del carro desde cualquier cliente remoto.
+
+- La limitación de 5 segundos por instrucción evita movimientos indefinidos, mejorando la seguridad.
+
+- Este enfoque abre la puerta a futuras ampliaciones, como integrar paneles de control web o dashboards IoT en tiempo real.
+
 
 
 
