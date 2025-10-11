@@ -130,13 +130,15 @@ Este mensaje puede visualizarse desde un cliente MQTT como MQTT Explorer o el Hi
 * URL: http://192.168.0.105/status
 * Resultado: Confirma que el servidor HTTP esta en ejecucion.
 * Respuesta: 
-```
+```JSON
 {"status":"up","ip":"192.168.0.105"}
+```
 
 **Prueba 3: Publicacion en MQTT**
 * Broker: test.mosquitto.org
 * Topic: carro/instrucciones
 * Mensaje recibido:
+
 ```JSON
  {
   "cmd":"F",
