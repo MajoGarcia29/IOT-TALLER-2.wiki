@@ -98,7 +98,7 @@ En este proyecto es utilizado para publicar cada una de las instruccion HTTP que
 
 cada vez que el ESP32 recibe un instruccion HTTP valida entonces publica un mensaje en formato JSON con el siguiente contenido:
  
-```JSON 
+```
 {
   "cmd": "F",
   "speed": 150,
@@ -116,7 +116,7 @@ Este mensaje puede visualizarse desde un cliente MQTT como MQTT Explorer o el Hi
 * URL: http://192.168.0.105/move?cmd=F&speed=150&duration=2
 * Resultado: El carro avanza dos segundos a velocidad media.
 * Respuesta recibida: 
-```JSON 
+```
 {
   "status": "ok",
   "cmd": "F",
@@ -128,14 +128,14 @@ Este mensaje puede visualizarse desde un cliente MQTT como MQTT Explorer o el Hi
 * URL: http://192.168.0.105/status
 * Resultado: Confirma que el servidor HTTP esta en ejecucion.
 * Respuesta: 
-```JSON
+```
 {"status":"up","ip":"192.168.0.105"}
 
 **Prueba 3: Publicacion en MQTT**
 * Broker: test.mosquitto.org
 * Topic: carro/instrucciones
 * Mensaje recibido:
-```JSON
+```
  {
   "cmd":"F",
   "speed":150,
